@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap');
+
+:root {
+  font-family: $font-stack;
+  line-height: 1.6;
+  font-weight: 400;
+  color-scheme: dark;
+  color: $text-color;
+  background-color: $background-color;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: block; // Was flex
+  min-width: 320px;
+  min-height: 100vh;
+  // Subtle gradient background
+  background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 100%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-heading;
+  font-weight: 600;
+  margin-top: 0;
+}
+
+button {
+  font-family: $font-heading; // Buttons look better with heading font
+}
+
+// Toast Notifications
+.toast-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  min-width: 300px;
+  max-width: 450px;
+  background: rgba($surface-color, 0.95);
+  backdrop-filter: blur(10px);
+  color: $text-color;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 1000;
+  animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-left: 4px solid;
+
+  &.error {
+    border-color: #ef4444;
+
+    .toast-icon {
+      color: #ef4444;
+    }
+  }
+
+  &.success {
+    border-color: #10b981;
+
+    .toast-icon {
+      color: #10b981;
+    }
+  }
+
+  .toast-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .toast-icon {
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+
+  .toast-message {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .toast-close {
+    background: none;
+    border: none;
+    color: $secondary-color;
+    font-size: 1.5rem;
+    line-height: 0.5;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 1rem;
+
+    &:hover {
+      color: $text-color;
+    }
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(120%) scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}

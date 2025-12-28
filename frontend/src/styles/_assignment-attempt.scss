@@ -1,0 +1,275 @@
+// Assignment Attempt Page Styles
+.assignment-attempt-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden; // Prevent body scroll
+    background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 100%);
+
+    .header-actions {
+        flex: 0 0 auto; // Use natural height
+        display: flex;
+        justify-content: flex-start; // Align left
+        gap: 2rem; // Space between back button and title
+        align-items: center;
+        padding: 1rem 2rem;
+        background: rgba($surface-color, 0.8); // Transparent
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid $border-color;
+        z-index: 10;
+
+        h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: $text-color;
+            letter-spacing: -0.01em;
+        }
+
+        .back-link {
+            color: $secondary-color;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+
+            &:hover {
+                color: $primary-color;
+            }
+        }
+    }
+
+    .content-area {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            overflow-y: auto;
+        }
+    }
+
+    .left-panel {
+        width: 40%;
+        border-right: 1px solid $border-color;
+        display: flex;
+        flex-direction: column;
+        background: rgba($surface-color, 0.5);
+
+        @media (max-width: 768px) {
+            width: 100%;
+            height: auto;
+            max-height: 40vh;
+            border-right: none;
+            border-bottom: 1px solid $border-color;
+        }
+
+        .problem-description {
+            padding: 2rem;
+            overflow-y: auto;
+            flex: 1;
+
+            h3 {
+                color: $primary-color;
+                margin-top: 0;
+                font-size: 1.2rem;
+                margin-bottom: 1rem;
+            }
+
+            .difficulty {
+                display: inline-block;
+                padding: 0.25rem 0.75rem;
+                background: rgba($surface-color, 1);
+                border: 1px solid $border-color;
+                border-radius: 20px;
+                font-size: 0.75rem;
+                color: $secondary-color;
+                margin-bottom: 1.5rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                font-weight: 600;
+            }
+
+            p {
+                color: lighten($secondary-color, 20%);
+                line-height: 1.7;
+            }
+        }
+
+        .schema-viewer {
+            padding: 1.5rem;
+            border-top: 1px solid $border-color;
+            height: 35%;
+            overflow-y: auto;
+            background: rgba($background-color, 0.6);
+
+            h4 {
+                margin: 0 0 1rem 0;
+                color: $secondary-color;
+                font-size: 0.9rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+
+            pre {
+                color: $text-color;
+                font-size: 0.85rem;
+            }
+        }
+    }
+
+    .right-panel {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        @media (max-width: 768px) {
+            width: 100%;
+            height: 60vh;
+        }
+
+        .editor-container {
+            flex: 1;
+            position: relative;
+            min-height: 200px;
+            border-bottom: 1px solid $border-color;
+        }
+
+        .results-area {
+            height: 45%;
+            background: $background-color;
+            display: flex;
+            flex-direction: column;
+
+            .actions-bar {
+                padding: 0.75rem 1.5rem;
+                background: rgba($surface-color, 0.5);
+                display: flex;
+                justify-content: flex-end;
+                gap: 1rem;
+                border-bottom: 1px solid $border-color;
+
+                button {
+                    background: $primary-color;
+                    color: $background-color;
+                    border: none;
+                    padding: 0.6rem 1.5rem;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    font-weight: 600;
+                    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+                    transition: all 0.2s;
+
+                    &:hover {
+                        transform: translateY(-1px);
+                        box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.2);
+                        filter: brightness(1.1);
+                    }
+
+                    &.hint-btn {
+                        background: transparent;
+                        border: 1px solid $border-color;
+                        color: $secondary-color;
+                        box-shadow: none;
+
+                        &:hover {
+                            background: rgba($surface-color, 1);
+                            color: $text-color;
+                            border-color: $secondary-color;
+                        }
+                    }
+                }
+            }
+
+            .results-content {
+                flex: 1;
+                padding: 1.5rem;
+                overflow: auto;
+
+                .hint-box {
+                    background: rgba(#f59e0b, 0.1);
+                    border: 1px solid rgba(#f59e0b, 0.3);
+                    color: #fbbf24;
+                    padding: 1rem;
+                    border-radius: 8px;
+                    margin-bottom: 1rem;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+
+                    strong {
+                        margin-right: 0.5rem;
+                    }
+
+                    .close-hint {
+                        background: none;
+                        border: none;
+                        color: inherit;
+                        font-size: 1.2rem;
+                        cursor: pointer;
+                        padding: 0;
+                        opacity: 0.7;
+
+                        &:hover {
+                            opacity: 1;
+                        }
+                    }
+                }
+
+                pre {
+                    color: $text-color;
+                    font-family: 'Fira Code', monospace;
+                    background: rgba($surface-color, 0.5);
+                    padding: 1rem;
+                    border-radius: 8px;
+                    border: 1px solid $border-color;
+                }
+
+                .error-message {
+                    color: #f87171;
+                    background: rgba(#ef4444, 0.1);
+                    border: 1px solid rgba(#ef4444, 0.3);
+                    padding: 1rem;
+                    border-radius: 8px;
+                    font-family: monospace;
+                }
+
+                .results-table {
+                    width: 100%;
+                    border-collapse: separate;
+                    border-spacing: 0;
+                    border: 1px solid $border-color;
+                    border-radius: 8px;
+                    overflow: hidden;
+
+                    th,
+                    td {
+                        text-align: left;
+                        padding: 1rem;
+                        border-bottom: 1px solid $border-color;
+                        color: $text-color;
+                    }
+
+                    th {
+                        background: $surface-color;
+                        color: $primary-color;
+                        font-weight: 600;
+                        font-size: 0.9rem;
+                        text-transform: uppercase;
+                        letter-spacing: 0.05em;
+                        position: sticky;
+                        top: 0;
+                    }
+
+                    tr:last-child td {
+                        border-bottom: none;
+                    }
+
+                    tr:hover td {
+                        background: rgba($surface-color, 0.5);
+                    }
+                }
+            }
+        }
+    }
+}
